@@ -28,7 +28,8 @@ class ViewTransformer:
 
         source = source.astype(np.float32)
         target = target.astype(np.float32)
-        self.m, _ = cv2.findHomography(source, target)
+        # RANSAC rejects outlier keypoints; reprojectionError=10 tolerates ~10px noise
+        self.m, _ = cv2.findHomography(source, target, cv2.RANSAC, 10.0)
         if self.m is None:
             raise ValueError("Homography matrix could not be calculated.")
 

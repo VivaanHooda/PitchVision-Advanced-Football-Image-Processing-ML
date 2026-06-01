@@ -153,3 +153,9 @@ Desktop.ini
 *~
 .directory
 .Trash-*
+
+# Project: model weights, videos, outputs
+examples/soccer/data/
+*.mp4
+*.avi
+*.pt
